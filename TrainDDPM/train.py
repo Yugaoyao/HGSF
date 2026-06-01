@@ -14,7 +14,7 @@ from data import load_data
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=str, default='')
-    parser.add_argument("--output_dir", type=str, default="./my_trained_model", help="模型保存路径")
+    parser.add_argument("--output_dir", type=str, default="./my_trained_model")
     parser.add_argument("--resolution", type=int, default=224)
     parser.add_argument("--train_batch_size", type=int, default=8)
     parser.add_argument("--eval_batch_size", type=int, default=4)
@@ -116,7 +116,7 @@ def main():
                 print(f"Epoch {epoch}/{args.num_epochs}, Step {global_step}, Loss: {loss.item():.4f}")
         
         if accelerator.is_main_process and (epoch + 1) % args.save_image_epochs == 0:
-            print(f"\n生成 Epoch {epoch} 的示例图像...")
+            print(f"\n Epoch {epoch} ...")
             model.eval()
             generator = torch.Generator(device=accelerator.device).manual_seed(0)
             sample = torch.randn(
